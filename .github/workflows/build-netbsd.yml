@@ -17,11 +17,12 @@ jobs:
       with:
         release: "11.1"
         prepare: |
-          /usr/sbin/pkg_add cmake gmake rust-bin nlohmann-json openssl pkg-config git
+          /usr/sbin/pkg_add bash ninja-build mozilla-rootcerts-openssl cmake gmake rust-bin nlohmann-json openssl pkg-config git
         run: |
           set -e
           export PATH=/usr/pkg/bin:/usr/pkg/sbin:$PATH
           cd $GITHUB_WORKSPACE
+          ./scripts/bootstrap-deps.sh
           cmake --preset netbsd-release
           cmake --build --preset netbsd-release --parallel
           ./build-netbsd-release/zerotier-selftest
