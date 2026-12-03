@@ -1,0 +1,34 @@
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build_netbsd:
+    runs-on: ubuntu-latest
+    steps:
+    - name: gitconfig
+      run: |
+        git config --global core.autocrlf input
+    - name: checkout
+      uses: actions/checkout@v4
+    - name: NetBSD build
+      uses: vmactions/netbsd-vm@v1
+      with:
+        release: "11.1"
+        prepare: |
+          /usr/sbin/pkg_add cmake gmake rust-bin nlohmann-json openssl pkg-config git
+        run: |
+          set -e
+          export PATH=/usr/pkg/bin:/usr/pkg/sbin:$PATH
+          cd $GITHUB_WORKSPACE
+          cmake --preset netbsd-release
+          cmake --build --preset netbsd-release --parallel
+          ./build-netbsd-release/zerotier-selftest
+          tar -cvf zerotier-one-netbsd.tar -C build-netbsd-release zerotier-one
+    - name: Archive production artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: zerotier-one-netbsd-amd64
+        path: zerotier-one-netbsd.tar
+        retention-days: 7
