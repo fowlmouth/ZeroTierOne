@@ -1,0 +1,14 @@
+@comment $NetBSD$
+sbin/zerotier-one
+sbin/zerotier-cli
+bin/zerotier-idtool
+man/man1/zerotier-cli.1
+man/man1/zerotier-idtool.1
+man/man8/zerotier-one.8
+share/examples/rc.d/zerotier
+@dirrmtry share/examples/rc.d
+@dirrmtry share/examples
+@dirrmtry man/man8
+@dirrmtry man/man1
+@dirrmtry sbin
+@dirrmtry bin

@@ -1,0 +1,21 @@
+#!/bin/sh
+# +INSTALL for the ZeroTier One package.
+# $1 is the installation stage, PKG_PREFIX is the package prefix.
+
+RCD_DIR=/etc/rc.d
+RCD_EXAMPLE="${PKG_PREFIX:-/usr/pkg}/share/examples/rc.d/zerotier"
+
+case "$1" in
+POST-INSTALL)
+	if [ -d "$RCD_DIR" ] && [ -f "$RCD_EXAMPLE" ] && [ ! -f "$RCD_DIR/zerotier" ]; then
+		if cp "$RCD_EXAMPLE" "$RCD_DIR/zerotier" 2>/dev/null; then
+			chmod 0555 "$RCD_DIR/zerotier"
+		else
+			echo "Note: could not copy rc script to $RCD_DIR (need root);" >&2
+			echo "it is available at $RCD_EXAMPLE" >&2
+		fi
+	fi
+	;;
+esac
+
+exit 0

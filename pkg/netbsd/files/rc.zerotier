@@ -1,0 +1,20 @@
+#!/bin/sh
+# $NetBSD$
+#
+# rc.d script for the ZeroTier One service.
+
+# PROVIDE: zerotier
+# REQUIRE: NETWORKING
+# KEYWORD: chrootdir
+
+. /etc/rc.subr
+
+name="zerotier"
+rcvar="$name"
+
+command="/usr/pkg/sbin/zerotier-one"
+command_args="-d"
+pidfile="/var/db/zerotier-one/zerotier-one.pid"
+
+load_rc_config "$name"
+run_rc_command "$1"

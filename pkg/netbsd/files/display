@@ -1,0 +1,14 @@
+ZeroTier One has been installed.
+
+The rc.d script has been copied to /etc/rc.d/zerotier.  To run the
+service at boot, add
+
+	zerotier=YES
+
+to /etc/rc.conf.  Start it now with
+
+	/etc/rc.d/zerotier start
+
+The service keeps its identity, networks and controller state under
+/var/db/zerotier-one.  Use "zerotier-cli" to manage networks
+("zerotier-cli help" lists all commands).

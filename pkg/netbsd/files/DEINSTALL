@@ -1,0 +1,17 @@
+#!/bin/sh
+# +DEINSTALL for the ZeroTier One package.
+# $1 is the deinstallation stage, PKG_PREFIX is the package prefix.
+
+RCD_DIR=/etc/rc.d
+RCD_EXAMPLE="${PKG_PREFIX:-/usr/pkg}/share/examples/rc.d/zerotier"
+
+case "$1" in
+PRE-DEINSTALL)
+	# remove the rc.d script only if it is an unmodified copy of ours
+	if [ -f "$RCD_DIR/zerotier" ] && [ -f "$RCD_EXAMPLE" ] && cmp -s "$RCD_DIR/zerotier" "$RCD_EXAMPLE"; then
+		rm -f "$RCD_DIR/zerotier"
+	fi
+	;;
+esac
+
+exit 0

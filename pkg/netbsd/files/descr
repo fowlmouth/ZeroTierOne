@@ -1,0 +1,11 @@
+ZeroTier is an open-source, cross-platform software-defined networking
+(SDN) stack that builds globally distributed virtual Ethernet networks.
+It provides VLAN-like connectivity between cloud, desktop and mobile
+systems.
+
+This package contains the zerotier-one service together with the
+zerotier-cli and zerotier-idtool frontends (symlinks to the same
+binary) and manual pages.
+
+Homepage:
+https://www.zerotier.com/
