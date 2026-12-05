@@ -24,6 +24,9 @@ set(LINK_LIBS
     Threads::Threads
     rustybits
 )
+if(ZT_CROSS_SKIP_RUSTYBITS)
+    list(REMOVE_ITEM LINK_LIBS rustybits)
+endif()
 
 if(ZT1_CENTRAL_CONTROLLER)
     add_definitions(-DZT_CONTROLLER_USE_LIBPQ)

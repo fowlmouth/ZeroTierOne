@@ -151,3 +151,6 @@ build/
 .deps-build/
 
 .claude/*.local.*
+
+# Cross-build dependency prefixes (pkg/netbsd/build-cross.sh)
+.deps-cross-*/

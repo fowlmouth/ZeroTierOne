@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.13)
-project(zerotier-osdep LANGUAGES CXX ASM)
+project(zerotier-osdep LANGUAGES C CXX ASM)
 
 if(APPLE)
     enable_language(OBJCXX)
@@ -77,6 +77,23 @@ if(CMAKE_SYSTEM_NAME STREQUAL "NetBSD")
     list(APPEND SRC_FILES
         NetBSDEthernetTap.cpp
         NetBSDEthernetTap.hpp)
+endif()
+
+# 32-bit targets without 8-byte atomic instructions need runtime helpers; NetBSD has no libatomic.
+include(CheckCSourceCompiles)
+check_c_source_compiles([=[
+#include <stdint.h>
+static uint64_t g;
+int main(void)
+{
+    int r = (int)__atomic_load_8(&g, 5);
+    r += (int)__atomic_fetch_add_8(&g, 1, 5);
+    return r;
+}
+]=] ZT_ATOMIC8_LINKS)
+if(NOT ZT_ATOMIC8_LINKS)
+    message(STATUS "8-byte atomics need runtime helpers: using osdep/Atomic8Compat.c")
+    list(APPEND SRC_FILES Atomic8Compat.c)
 endif()
 
 add_library(zerotier-osdep STATIC ${SRC_FILES})

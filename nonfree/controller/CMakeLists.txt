@@ -29,6 +29,9 @@ set(LINK_LIBS
     prometheus-cpp-lite
     Threads::Threads
 )
+if(ZT_CROSS_SKIP_RUSTYBITS)
+    list(REMOVE_ITEM LINK_LIBS rustybits)
+endif()
 
 if (ZT1_CENTRAL_CONTROLLER)
     find_package(PostgreSQL REQUIRED)

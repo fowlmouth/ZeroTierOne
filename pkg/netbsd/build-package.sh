@@ -7,6 +7,12 @@
 #
 # Run from the repository root (or anywhere):
 #    pkg/netbsd/build-package.sh [path-to-zerotier-one]
+#
+# Cross builds (see build-cross.sh) set:
+#    ZT_PKG_VERSION          package version; the cross binary cannot be executed
+#                            on the build host to ask it
+#    ZT_PKG_MACHINE_ARCH     MACHINE_ARCH/MACHINE_GNU_ARCH recorded in build-info
+#                            (the target arch, e.g. powerpc), overriding the host's
 
 set -e
 
@@ -22,9 +28,14 @@ if [ ! -x "$BIN" ]; then
 	exit 1
 fi
 
-VERSION="$("$BIN" -v)"
+if [ -n "$ZT_PKG_VERSION" ]; then
+	VERSION="$ZT_PKG_VERSION"
+else
+	VERSION="$("$BIN" -v)"
+fi
 PKGNAME="zerotier-$VERSION"
 STAGE="$HERE/stage"
+MACHINE_ARCH="${ZT_PKG_MACHINE_ARCH:-$(uname -p)}"
 
 # --- staging tree ---
 rm -rf "$STAGE"
@@ -50,8 +61,8 @@ cat > "$HERE/build-info" <<EOF
 OPSYS=NetBSD
 OS_VERSION=$(uname -r)
 OS_KERNEL_VERSION=$(uname -v)
-MACHINE_ARCH=$(uname -p)
-MACHINE_GNU_ARCH=$(uname -p)
+MACHINE_ARCH=${MACHINE_ARCH}
+MACHINE_GNU_ARCH=${MACHINE_ARCH}
 PKGTOOLS_VERSION=$(/usr/pkg/sbin/pkg_add -V)
 EOF
 
